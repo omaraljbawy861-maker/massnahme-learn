@@ -1,7 +1,7 @@
 import { loadCourses } from "./data.js?v=20261110-1";
 import { supabase } from "./supabase.js";
 import { connectEnglishSchoolSync } from "./english_school_sync.js?v=20261111-3";
-import { requireStudentSession } from "./auth.js?v=20261201-auth-2";
+import { requireStudentSession } from "./auth.js?v=20261201-auth-3";
 import { initializeStudentProgress, getProgress, isCompleted, markCompleted, saveScore, completionCount } from "./progress.js?v=20261111-4";
 
 const content = document.querySelector("#appContent");
