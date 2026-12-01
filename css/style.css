@@ -1192,3 +1192,38 @@ body:not(.study-workspace) .auth-card .auth-phone-row select{
  .auth-card .auth-card h1{font-size:23px}
 }
 @media(prefers-reduced-motion:reduce){.auth-card .auth-input-wrap,.auth-card .auth-submit,.auth-card .auth-strength-track span{transition:none!important}}
+
+/* MAßNAHME LEARN — Focus timer + weekly planner refinement */
+.schedule-dashboard{direction:rtl;display:grid;gap:16px}
+.schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:19px 21px;border:1px solid rgba(216,182,111,.22);border-radius:17px;background:linear-gradient(135deg,#142b47,#0b1b30);color:#f6f2e9;box-shadow:0 14px 32px rgba(0,0,0,.15)}
+.schedule-toolbar>div:first-child{display:grid;gap:4px}.schedule-kicker{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#d8b66f}
+.schedule-toolbar strong{font-size:17px}.schedule-toolbar small{font-size:10px;color:#aebbd0}.schedule-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.schedule-toolbar-actions button,.schedule-save-btn{min-height:40px;padding:8px 14px;border-radius:10px;font:700 11px Cairo,sans-serif;cursor:pointer}
+.schedule-add-day,.schedule-save-btn{border:1px solid #dfc17f;background:linear-gradient(135deg,#e5c77f,#caa65e);color:#102039}.schedule-reset{border:1px solid rgba(216,182,111,.35);background:#10243b;color:#e6c77f}
+.schedule-week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.schedule-day-card{min-width:0;padding:16px;border:1px solid rgba(216,182,111,.2);border-radius:15px;background:linear-gradient(145deg,#10243b,#0b1b30);box-shadow:0 10px 26px rgba(0,0,0,.13)}
+.schedule-day-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}.schedule-day-number{display:grid;place-items:center;width:33px;height:33px;flex:0 0 33px;border-radius:10px;background:rgba(216,182,111,.13);color:#e6c77f;font:700 11px Inter,sans-serif}
+.schedule-day-name{flex:1;min-width:0;padding:8px 10px;border:1px solid #30445e;border-radius:9px;background:#0c1e33;color:#f4f1e9;font:700 12px Cairo,sans-serif}
+.schedule-remove-day{width:34px;height:34px;border:1px solid rgba(222,135,135,.3);border-radius:9px;background:rgba(150,50,50,.12);color:#f0aaaa;font-size:20px;cursor:pointer}
+.schedule-lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.schedule-lesson-field{display:grid;gap:6px;min-width:0}
+.schedule-lesson-field span{font-size:9px;color:#d8b66f;font-weight:700}.schedule-lesson-field input{width:100%;min-width:0;padding:10px 8px;border:1px solid #30445e;border-radius:9px;background:#0c1e33;color:#f4f1e9;font:600 10px Cairo,sans-serif}
+.schedule-lesson-field input::placeholder{color:#8293aa}.schedule-save-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px}.schedule-save-row span{font-size:10px;color:#aebbd0}
+@media(max-width:760px){.schedule-week-grid{grid-template-columns:minmax(0,1fr)}.schedule-toolbar{align-items:flex-start;padding:15px}.schedule-toolbar-actions{width:100%}.schedule-toolbar-actions button{flex:1}.schedule-lesson-field input{font-size:10px;padding:10px 6px}.schedule-save-row{align-items:stretch;flex-direction:column}.schedule-save-btn{width:100%}}
+body.study-workspace{background:radial-gradient(ellipse at 50% -12%,#193552 0%,#0b1b30 48%,#071426 100%)!important;color:#f4f1e9!important}
+body.study-workspace .main-area,body.study-workspace #appContent{background:transparent!important;color:#f4f1e9!important}
+body.study-workspace .page-intro h1{color:#f5f2eb!important}body.study-workspace .page-intro p{color:#b8c5d5!important}
+body.study-workspace .timer-standalone{background:linear-gradient(145deg,#10243b,#0b1b30)!important;border:1px solid rgba(216,182,111,.28)!important;box-shadow:0 22px 55px rgba(0,0,0,.24)!important}
+body.study-workspace .study-card-heading h2{color:#f5f2eb!important}body.study-workspace .study-card-heading p{color:#aebbd0!important}
+body.study-workspace .timer-ring{width:clamp(210px,48vw,270px)!important;height:clamp(210px,48vw,270px)!important;background:conic-gradient(#e5c77f var(--timer-progress,100%),#26384f 0)!important;box-shadow:0 0 0 8px rgba(216,182,111,.06),0 16px 38px rgba(0,0,0,.25)!important}
+body.study-workspace .timer-ring:before{inset:10px!important;background:linear-gradient(145deg,#10243b,#0b1b30)!important;border:1px solid rgba(216,182,111,.18)!important}
+body.study-workspace .timer-ring-inner{width:calc(100% - 34px)!important;height:calc(100% - 34px)!important;background:transparent!important;color:#f5f2eb!important;border-radius:50%;text-align:center}
+body.study-workspace .timer-mode-label{color:#e6c77f!important;font-size:12px!important}body.study-workspace .study-timer-display{color:#fff!important;font-size:clamp(48px,9vw,66px)!important;letter-spacing:1px!important;text-shadow:0 4px 18px rgba(0,0,0,.24)}
+body.study-workspace .timer-ring-inner>small{color:#aebbd0!important;font-size:10px!important}
+body.study-workspace .timer-presets button{background:#0c1e33!important;border:1px solid #30445e!important;color:#c5cfdd!important;min-height:42px;font-size:11px!important}
+body.study-workspace .timer-presets button.active{background:rgba(216,182,111,.15)!important;border-color:#d8b66f!important;color:#f0d28f!important}
+body.study-workspace .timer-custom .study-timer-label{color:#f0e8d6!important}body.study-workspace .timer-custom input{background:#0c1e33!important;border:1px solid #38516e!important;color:#fff!important}
+body.study-workspace .timer-custom span{color:#aebbd0!important}body.study-workspace .timer-live-pill{background:rgba(73,163,119,.13)!important;color:#9bd7b6!important;border:1px solid rgba(73,163,119,.25)}
+body.study-workspace .study-timer-pro .timer-start-btn{background:linear-gradient(110deg,#e5c77f,#caa65e)!important;color:#102039!important;font-weight:800}
+body.study-workspace .study-timer-actions .secondary-btn{background:#142b47!important;color:#e7d19f!important;border:1px solid #38516e!important}
+body.study-workspace .study-timer-status{color:#c1ccda!important}body.study-workspace .timer-footer-note{color:#d9bd7b!important;border-top:1px solid rgba(216,182,111,.2);padding-top:15px}
+@media(max-width:430px){body.study-workspace .timer-standalone{padding:18px 13px!important}body.study-workspace .study-timer-top{align-items:center}body.study-workspace .timer-live-pill{font-size:8px;padding:5px 7px}}
