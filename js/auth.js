@@ -103,7 +103,7 @@ function renderSignup(host) {
   const strengthBox = document.getElementById("signupPasswordStrength");
   passwordField.addEventListener("input", () => {
     const value = passwordField.value;
-    const checks = [value.length >= 8, /[a-z]/.test(value) && /[A-Z]/.test(value), /\\d/.test(value), /[^A-Za-z0-9]/.test(value)];
+    const checks = [value.length >= 8, /[a-z]/.test(value) && /[A-Z]/.test(value), /\d/.test(value), /[^A-Za-z0-9]/.test(value)];
     const score = checks.filter(Boolean).length;
     const labels = ["ضعيفة جداً","ضعيفة","متوسطة","جيدة","قوية"];
     strengthBox.dataset.level = String(score);
@@ -123,7 +123,7 @@ function renderSignup(host) {
     if (phone.startsWith("0")) phone = phone.replace(/^0+/, "");
     if (phone.length < 6 || phone.length > 15) { showMessage(message, "تحقق من رقم الهاتف؛ يجب أن يكون بين 6 و15 رقماً.", true); return; }
     if (password.length < 8) { showMessage(message, "اجعل كلمة المرور 8 أحرف على الأقل.", true); document.getElementById("signupPassword").focus(); return; }
-    if (!/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\\d/.test(password)) { showMessage(message, "لأمان حسابك، استخدم حرفاً كبيراً وحرفاً صغيراً ورقماً على الأقل.", true); document.getElementById("signupPassword").focus(); return; }
+    if (!/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password)) { showMessage(message, "لأمان حسابك، استخدم حرفاً كبيراً وحرفاً صغيراً ورقماً على الأقل.", true); document.getElementById("signupPassword").focus(); return; }
     if (password !== confirm) { showMessage(message, "كلمتا المرور غير متطابقتين.", true); return; }
     button.disabled = true;
     button.textContent = "جارٍ إنشاء حسابك…";
