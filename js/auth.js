@@ -119,7 +119,7 @@ function renderSignup(host) {
     const password = document.getElementById("signupPassword").value;
     const confirm = document.getElementById("signupConfirm").value;
     if (!name || !email || !phone || !password || !confirm) { showMessage(message, "يرجى تعبئة جميع الحقول المطلوبة.", true); return; }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { showMessage(message, "أدخل بريداً إلكترونياً صحيحاً.", true); document.getElementById("signupEmail").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showMessage(message, "أدخل بريداً إلكترونياً صحيحاً.", true); document.getElementById("signupEmail").focus(); return; }
     if (phone.startsWith("0")) phone = phone.replace(/^0+/, "");
     if (phone.length < 6 || phone.length > 15) { showMessage(message, "تحقق من رقم الهاتف؛ يجب أن يكون بين 6 و15 رقماً.", true); return; }
     if (password.length < 8) { showMessage(message, "اجعل كلمة المرور 8 أحرف على الأقل.", true); document.getElementById("signupPassword").focus(); return; }
