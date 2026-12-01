@@ -790,8 +790,64 @@ function renderZfaSimulation() {
  const s=scenes[zfaSimulationIndex];
  content.innerHTML='<section class="zfa-hero"><div><span class="eyebrow">PRAXISSIMULATION · ZFA</span><h1>يوم عملي داخل عيادة الأسنان</h1><p>تدرّبي على 8 مواقف واقعية باللغة الألمانية مع شرح عربي وتصحيح فوري.</p><div class="zfa-hero-tags"><span>8 مواقف</span><span>اختيارات تفاعلية</span><span>مفردات ونطق</span></div></div><div class="zfa-tooth">🦷</div></section><div class="zfa-sim-progress"><div><strong>الموقف '+(zfaSimulationIndex+1)+' من '+scenes.length+'</strong><span>النتيجة الحالية: '+zfaSimulationScore+'</span></div><div class="progress-track"><div class="progress-fill" style="width:'+(zfaSimulationIndex/scenes.length*100)+'%"></div></div></div><section class="zfa-content-card zfa-scene"><span class="eyebrow">'+s[1]+'</span><h2>'+s[0]+'</h2><p class="zfa-german-text">'+s[2]+'</p><p class="zfa-sim-ar">'+s[3]+'</p><h3>Wie reagierst du?</h3><div class="zfa-sim-choices">'+s[4].map((x,i)=>'<button class="zfa-sim-choice" data-sim-choice="'+i+'">'+String.fromCharCode(65+i)+'. '+escapeHtml(x)+'</button>').join("")+'</div><div id="zfa-sim-feedback" class="zfa-sim-feedback" hidden></div><div class="zfa-sim-phrase"><div><small>عبارة مفيدة في هذا الموقف</small><strong>'+escapeHtml(s[6])+'</strong><span>'+escapeHtml(s[7])+'</span></div><button class="listen-btn" data-speak="'+escapeHtml(s[6])+'" data-lang="de-DE">🔊 استمع</button></div><div class="action-row"><button class="secondary-btn" data-action="zfa-sim-restart">إعادة من البداية</button><button class="primary-btn" data-action="zfa-sim-next" disabled>'+(zfaSimulationIndex===scenes.length-1?"عرض النتيجة":"الموقف التالي ←")+'</button></div></section>';
 }
-function renderSchedule() {
- content.innerHTML=`<div class="page-intro"><span class="eyebrow">WOCHENPLAN</span><h1>جدول الحصص الأسبوعي</h1><p>جدول مقترح قابل للتعديل لاحقاً حسب برنامج Maßnahme الخاص بك.</p></div><table class="schedule-table"><thead><tr><th>اليوم</th><th>الحصة الأولى</th><th>الحصة الثانية</th><th>الحصة الثالثة</th></tr></thead><tbody>${[["الاثنين","Deutsch","Mathematik","مراجعة"],["الثلاثاء","Mathematik","English","تدريبات"],["الأربعاء","Deutsch","English","قراءة"],["الخميس","Mathematik","تطبيقات","اختبار قصير"],["الجمعة","مراجعة عامة","حل الواجبات","تقييم أسبوعي"]].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const DEFAULT_WEEK_PLAN = [
+ {day:"الاثنين",lessons:["Deutsch","Mathematik","مراجعة"]},
+ {day:"الثلاثاء",lessons:["Mathematik","English","تدريبات"]},
+ {day:"الأربعاء",lessons:["Deutsch","English","قراءة"]},
+ {day:"الخميس",lessons:["Mathematik","تطبيقات","اختبار قصير"]},
+ {day:"الجمعة",lessons:["مراجعة عامة","حل الواجبات","تقييم أسبوعي"]}
+];
+const SCHEDULE_STORAGE_KEY = "massnahme-week-plan-v2";
+function readWeekPlan(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SCHEDULE_STORAGE_KEY)||"null");
+  if(Array.isArray(saved)&&saved.length)return saved.map((row,i)=>({day:String(row.day||("اليوم "+(i+1))),lessons:Array.from({length:3},(_,j)=>String(row.lessons?.[j]||""))}));
+ }catch(error){console.warn("تعذر قراءة جدول الحصص المحفوظ",error);}
+ return DEFAULT_WEEK_PLAN.map(row=>({day:row.day,lessons:[...row.lessons]}));
+}
+function renderSchedule(){
+ document.body.classList.remove("study-workspace");
+ const plan=readWeekPlan();
+ content.innerHTML=`<div class="page-intro"><span class="eyebrow">WOCHENPLAN · SMART SCHEDULE</span><h1>جدول الحصص الأسبوعي</h1><p>خطّط أسبوعك الدراسي، عدّل المواد واحفظ التغييرات على هذا الجهاز.</p></div>
+ <section class="schedule-dashboard">
+  <div class="schedule-toolbar"><div><span class="schedule-kicker">خطة الدراسة</span><strong id="scheduleDayCount">${plan.length} أيام دراسية</strong><small>ثلاث حصص قابلة للتعديل لكل يوم</small></div><div class="schedule-toolbar-actions"><button type="button" class="schedule-add-day" id="scheduleAddDay">＋ إضافة يوم</button><button type="button" class="schedule-reset" id="scheduleReset">استعادة الافتراضي</button></div></div>
+  <div class="schedule-week-grid" id="scheduleWeekGrid">${plan.map((row,i)=>scheduleDayCard(row,i)).join("")}</div>
+  <div class="schedule-save-row"><span id="scheduleSaveStatus" aria-live="polite">تُحفظ التعديلات عند الضغط على حفظ الجدول.</span><button type="button" class="schedule-save-btn" id="scheduleSave">حفظ الجدول ✓</button></div>
+ </section>`;
+ document.getElementById("scheduleAddDay")?.addEventListener("click",()=>{
+  const grid=document.getElementById("scheduleWeekGrid"),index=grid?.querySelectorAll(".schedule-day-card").length||0;
+  if(index>=7){notify("الحد الأقصى سبعة أيام في الأسبوع");return;}
+  grid.insertAdjacentHTML("beforeend",scheduleDayCard({day:"يوم جديد",lessons:["","",""]},index));
+  updateScheduleDayCount();
+ });
+ document.getElementById("scheduleWeekGrid")?.addEventListener("click",event=>{
+  const remove=event.target.closest("[data-remove-day]");
+  if(remove){remove.closest(".schedule-day-card")?.remove();updateScheduleDayCount();}
+ });
+ document.getElementById("scheduleSave")?.addEventListener("click",saveWeekPlan);
+ document.getElementById("scheduleReset")?.addEventListener("click",()=>{
+  if(!confirm("هل تريد استعادة الجدول الافتراضي؟"))return;
+  localStorage.removeItem(SCHEDULE_STORAGE_KEY);renderSchedule();notify("تمت استعادة الجدول الافتراضي");
+ });
+}
+function scheduleDayCard(row,index){
+ return `<article class="schedule-day-card" data-schedule-day>
+  <div class="schedule-day-head"><span class="schedule-day-number">${String(index+1).padStart(2,"0")}</span><input class="schedule-day-name" aria-label="اسم اليوم" value="${escapeHtml(row.day)}" maxlength="24"><button type="button" class="schedule-remove-day" data-remove-day aria-label="حذف اليوم" title="حذف اليوم">×</button></div>
+  <div class="schedule-lessons">${row.lessons.map((lesson,j)=>`<label class="schedule-lesson-field"><span>الحصة ${["الأولى","الثانية","الثالثة"][j]}</span><input data-lesson-index="${j}" value="${escapeHtml(lesson)}" maxlength="70" placeholder="اكتب اسم المادة أو النشاط"></label>`).join("")}</div>
+ </article>`;
+}
+function updateScheduleDayCount(){
+ const count=document.querySelectorAll(".schedule-day-card").length;
+ const label=document.getElementById("scheduleDayCount");if(label)label.textContent=count+" أيام دراسية";
+}
+function saveWeekPlan(){
+ const cards=[...document.querySelectorAll(".schedule-day-card")];
+ const plan=cards.map(card=>({day:card.querySelector(".schedule-day-name")?.value.trim()||"يوم دراسي",lessons:[...card.querySelectorAll("[data-lesson-index]")].map(input=>input.value.trim())}));
+ try{
+  localStorage.setItem(SCHEDULE_STORAGE_KEY,JSON.stringify(plan));
+  const status=document.getElementById("scheduleSaveStatus");if(status)status.textContent="✓ تم حفظ الجدول بنجاح على هذا الجهاز";
+  notify("تم حفظ جدول الحصص");
+ }catch(error){notify("تعذر الحفظ. تحقق من مساحة التخزين في المتصفح.");}
 }
 function renderAssignments() {
  const lessons=allLessons();
@@ -804,6 +860,7 @@ function renderExams() {
 }
 
 function renderStandaloneTimer(){
+ document.body.classList.add("study-workspace");
  content.innerHTML="<div class=\"page-intro\"><span class=\"eyebrow\">FOCUS TIMER · مؤقّت التركيز</span><h1>مؤقّت التركيز</h1><p>نظّم وقتك بجلسات تركيز واستراحات، واضبط المدة المناسبة لك.</p></div>\n<section class=\"study-timer-card study-timer-pro timer-standalone\">\n <div class=\"study-timer-top\"><div class=\"study-card-heading\"><span class=\"study-tool-icon\">◷</span><div><h2>جلسة التركيز</h2><p>وقتك للدراسة والإنجاز</p></div></div><span class=\"timer-live-pill\"><i></i> وضع التركيز</span></div>\n <div class=\"timer-ring\" id=\"studyTimerRing\" style=\"--timer-progress:100%\"><div class=\"timer-ring-inner\"><span class=\"timer-mode-label\" id=\"studyTimerMode\">وقت الدراسة</span><strong class=\"study-timer-display\" id=\"studyTimerDisplay\">25:00</strong><small id=\"studyTimerSub\">استعد وابدأ إنجازك</small></div></div>\n <div class=\"timer-presets\"><button type=\"button\" data-timer-preset=\"25\" class=\"active\">25 دقيقة</button><button type=\"button\" data-timer-preset=\"50\">50 دقيقة</button><button type=\"button\" data-timer-preset=\"90\">90 دقيقة</button></div>\n <div class=\"timer-custom\"><label class=\"study-timer-label\" for=\"studyTimerMinutes\">مدة مخصصة</label><div><input id=\"studyTimerMinutes\" type=\"number\" min=\"1\" max=\"180\" value=\"25\"><span>دقيقة</span></div></div>\n <div class=\"study-timer-actions\"><button class=\"primary-btn timer-start-btn\" id=\"studyTimerStart\">▶ ابدأ التركيز</button><button class=\"secondary-btn\" id=\"studyTimerPause\" disabled>Ⅱ إيقاف مؤقت</button><button class=\"secondary-btn timer-reset-btn\" id=\"studyTimerReset\" aria-label=\"إعادة ضبط المؤقت\">↻</button></div>\n <p class=\"study-timer-status\" id=\"studyTimerStatus\" aria-live=\"polite\">جاهز؟ اختر المدة وابدأ جلستك.</p><div class=\"timer-footer-note\"><span>✦</span> جلسة واحدة مركّزة تصنع فرقاً</div>\n</section>";
  bindStudyTimerControls();
  renderStudyTimer();
@@ -821,6 +878,7 @@ function bindStudyTimerControls(){
 }
 
 function renderStudyAssistant(){
+  document.body.classList.add("study-workspace");
   content.innerHTML=`<div class="page-intro"><span class="eyebrow">YOUR STUDY COMPANION · رفيق دراستك</span><h1>المساعد الدراسي التفاعلي</h1><p>نظّم وقتك، اكتب سؤالك أو تحدث عبر الميكروفون، وناقش الدرس خطوة بخطوة.</p></div>
   <section class="study-tools-grid">
    <article class="study-chat-card">
